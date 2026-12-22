@@ -4,11 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>N64 STUDIO '96 — 3D Model Retro Converter</title>
-
-  <!-- Google Fonts: Chakra Petch, Space Grotesk, JetBrains Mono, VT323 -->
+  <!-- Google Fonts: Silkscreen, Chakra Petch, Space Grotesk, JetBrains Mono, VT323 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,15 +16,16 @@
       theme: {
         extend: {
           fontFamily: {
+            pixel: ['"Silkscreen"', 'monospace'],
             display: ['"Chakra Petch"', 'sans-serif'],
             sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
             lcd: ['"VT323"', 'monospace'],
           },
           colors: {
-            n64red: '#E60012',
-            n64blue: '#0055BF',
-            n64yellow: '#F5B800',
+            n64red: '#E61919',
+            n64blue: '#08478C',
+            n64yellow: '#FFC800',
             n64green: '#009944',
           }
         }
@@ -78,69 +78,6 @@
       background-size: 16px 16px;
     }
 
-    [data-theme="charcoal"] {
-      --bg-app: #14151B;
-      --bg-dot: rgba(255, 255, 255, 0.06);
-      --bg-panel: #1C1E26;
-      --bg-card: #232631;
-      --bg-inset: #111218;
-      --bg-monitor-bezel: #2A2D3A;
-      --border-main: #4A4F63;
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --text-main: #F1F2F6;
-      --text-muted: #9BA1B7;
-      --shadow-color: #08090D;
-      --lcd-bg: #0B120D;
-      --lcd-text: #55FF66;
-      --lcd-amber: #FFCA28;
-      --accent-primary: #2B7FFF;
-      --accent-secondary: #FF2E40;
-      --accent-highlight: #FFD028;
-      --accent-success: #00C853;
-      --card-blur: 0px;
-    }
-
-    [data-theme="atomic"] {
-      --bg-app: #120926;
-      --bg-dot: rgba(0, 240, 255, 0.10);
-      --bg-panel: rgba(36, 20, 74, 0.72);
-      --bg-card: rgba(52, 30, 104, 0.56);
-      --bg-inset: rgba(16, 8, 38, 0.72);
-      --bg-monitor-bezel: rgba(65, 38, 128, 0.65);
-      --border-main: #8C6EFF;
-      --border-subtle: rgba(0, 240, 255, 0.28);
-      --text-main: #F6F2FF;
-      --text-muted: #C0B2E8;
-      --shadow-color: rgba(0, 240, 255, 0.35);
-      --lcd-bg: rgba(8, 14, 34, 0.92);
-      --lcd-text: #00F0FF;
-      --lcd-amber: #FF55F5;
-      --accent-primary: #00D2FF;
-      --accent-secondary: #FF2EA6;
-      --accent-highlight: #FFE600;
-      --accent-success: #00FF9D;
-      --card-blur: 14px;
-    }
-
-    /* =========================================================================
-       2. BASE & BACKGROUND TEXTURE
-       ========================================================================= */
-    body {
-      background-color: var(--bg-app);
-      color: var(--text-main);
-      background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
-      background-size: 16px 16px;
-      transition: background-color 0.35s ease, color 0.35s ease;
-    }
-
-    [data-theme="atomic"] body {
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(162, 56, 255, 0.35), transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.22), transparent 45%),
-        radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
-      background-size: 100% 100%, 100% 100%, 18px 18px;
-    }
-
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg-inset); }
@@ -162,14 +99,7 @@
       background: var(--bg-card);
       border: 2px solid var(--border-main);
       box-shadow: 3px 3px 0px var(--shadow-color);
-    }
-
-    .retro-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border-main);
-      box-shadow: 3px 3px 0px var(--shadow-color);
-      backdrop-filter: blur(var(--card-blur));
-      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .retro-inset {
@@ -325,15 +255,6 @@
     .delay-3 { animation-delay: 0.18s; }
     .delay-4 { animation-delay: 0.24s; }
 
-    /* LED Pulse */
-    @keyframes ledBlink {
-      0%, 100% { opacity: 1; box-shadow: 0 0 8px currentColor; }
-      50% { opacity: 0.45; box-shadow: 0 0 2px currentColor; }
-    }
-    .led-pulse {
-      animation: ledBlink 1.8s ease-in-out infinite;
-    }
-
     /* Bouncing Cartridge Icon in Drop Overlay */
     @keyframes cartBounce {
       0%, 100% { transform: translateY(0); }
@@ -364,28 +285,43 @@
        TOP STUDIO HEADER
        ========================================================================= -->
   <header class="retro-panel border-t-0 border-x-0 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
-    <!-- Brand Emblem + Status LED -->
+    <!-- Brand Emblem + Pixel Title + Author Credit -->
     <div class="flex items-center gap-3">
-      <!-- Handcrafted N64 Geometric Prism SVG -->
-      <div class="w-10 h-10 rounded-lg retro-card flex items-center justify-center shrink-0 p-1">
-        <svg viewBox="0 0 40 40" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Left Pillar (Green) -->
-          <polygon points="5,10 13,6 13,30 5,34" fill="#009944" stroke="#1E1E24" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Diagonal Bridge (Red) -->
-          <polygon points="13,12 27,22 27,32 13,22" fill="#E60012" stroke="#1E1E24" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Right Pillar (Blue) -->
-          <polygon points="27,10 35,6 35,30 27,34" fill="#0055BF" stroke="#1E1E24" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Top Cap (Yellow) -->
-          <polygon points="5,10 13,6 21,10 13,14" fill="#F5B800" stroke="#1E1E24" stroke-width="1.8" stroke-linejoin="round"/>
-          <polygon points="27,10 35,6 35,12 27,16" fill="#F5B800" stroke="#1E1E24" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Custom Isometric 3D "N" Logo Badge -->
+      <div class="w-11 h-11 rounded-lg flex items-center justify-center shrink-0 p-1.5 border-2" style="background-color: #08478C; border-color: var(--border-main); box-shadow: 3px 3px 0px var(--shadow-color);">
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="N64 Studio Isometric Logo">
+          <!-- Recessed inner green triangular wedge (between diagonal and right pillar) -->
+          <polygon points="36,15 47,21 47,47 36,30" fill="#00853B" />
+          <!-- Right pillar right-facing vertical side face (vibrant green) -->
+          <polygon points="47,21 57,15 57,49 47,55" fill="#009944" />
+          <!-- Right pillar top diamond cap (golden yellow) -->
+          <polygon points="36,15 47,9 57,15 47,21" fill="#FFC800" />
+          <!-- Left pillar left-facing vertical side face (bright red) -->
+          <polygon points="7,15 17,21 17,55 7,49" fill="#E61919" />
+          <!-- Top-left cap + continuous front-facing bold "N" face (golden yellow) -->
+          <polygon points="7,15 17,9 28,15 47,43 47,55 36,49 27,36 27,49 17,55 17,21" fill="#FFC800" />
         </svg>
       </div>
 
       <div>
-        <div class="flex items-center gap-2">
-          <h1 class="font-display font-bold text-base sm:text-lg tracking-wider uppercase leading-none">
+        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <h1 class="font-pixel font-bold text-base sm:text-lg tracking-wider uppercase leading-none text-[#1E1E24]">
             N64 STUDIO
           </h1>
+          <span class="text-xs font-mono text-[#57534E]">
+            by
+            <a
+              href="https://github.com/Snorkel-Boy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-0.5 font-bold text-[#08478C] underline decoration-2 underline-offset-2 hover:bg-[#FFC800] hover:text-[#1E1E24] px-1 py-0.5 rounded transition-colors"
+            >
+              <span>Lucas Mathai</span>
+              <svg class="w-3 h-3 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </span>
         </div>
         <p class="text-[11px] font-medium opacity-75 hidden sm:block mt-0.5">
           Low-Poly &amp; 4KB TMEM Asset Converter
@@ -694,21 +630,45 @@
           <span class="font-mono text-[10px] opacity-65">BAKED N64 ASSETS</span>
         </div>
 
+        <!-- Custom Export File Name Input -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label for="inputExportName" class="text-[11px] font-display font-bold uppercase tracking-wide opacity-80">File Name</label>
+            <span class="font-mono text-[10px] opacity-60">.glb / .fbx / .obj / .png</span>
+          </div>
+          <input
+            id="inputExportName"
+            type="text"
+            value="torus_knot_n64"
+            placeholder="n64_model"
+            autocomplete="off"
+            spellcheck="false"
+            class="w-full px-2.5 py-1.5 rounded-lg font-mono text-xs bg-white text-[#1E1E24] border-2 border-[#1E1E24] focus:outline-none focus:ring-2 focus:ring-[#FFC800] focus:border-[#08478C] transition-shadow"
+            style="box-shadow: inset 2px 2px 0px rgba(30, 30, 36, 0.12);"
+          />
+        </div>
+
         <button id="btnExportGLB" class="btn-tactile w-full py-2.5 px-4 rounded-lg font-display font-bold text-xs uppercase tracking-wider text-white flex items-center justify-center gap-2" style="background: var(--accent-primary);">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span>Export N64 Model (.GLB)</span>
+          <span>Export .GLB (Full N64 Model)</span>
         </button>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btnExportOBJ" class="btn-tactile py-2 px-3 rounded-lg font-display font-bold text-xs uppercase" style="background: var(--bg-panel);">
+        <div class="grid grid-cols-3 gap-2">
+          <button id="btnExportFBX" class="btn-tactile py-2 px-2 rounded-lg font-display font-bold text-xs uppercase" style="background: var(--bg-panel);" title="Exports ASCII FBX 7.4 static mesh for Blender, Unity, and Unreal">
+            Mesh (.FBX)
+          </button>
+          <button id="btnExportOBJ" class="btn-tactile py-2 px-2 rounded-lg font-display font-bold text-xs uppercase" style="background: var(--bg-panel);">
             Mesh (.OBJ)
           </button>
-          <button id="btnExportPNG" class="btn-tactile py-2 px-3 rounded-lg font-display font-bold text-xs uppercase" style="background: var(--bg-panel);">
-            Snapshot (.PNG)
+          <button id="btnExportPNG" class="btn-tactile py-2 px-2 rounded-lg font-display font-bold text-xs uppercase" style="background: var(--bg-panel);">
+            Snap (.PNG)
           </button>
         </div>
+        <p class="text-[10px] font-mono opacity-65 leading-snug">
+          .GLB embeds quantized textures &amp; vertex colors. .FBX / .OBJ export the decimated static mesh (ASCII FBX 7.4 / Wavefront OBJ).
+        </p>
       </div>
 
     </aside>
@@ -724,8 +684,18 @@
       <span><kbd class="px-1.5 py-0.5 rounded retro-inset font-bold text-[10px]">W</kbd> Wireframe</span>
       <span><kbd class="px-1.5 py-0.5 rounded retro-inset font-bold text-[10px]">R</kbd> Reset Cam</span>
     </div>
-    <div class="opacity-70 text-[10px] tracking-wider">
-      MIPS R4300i 93.75MHz • 4MB RDRAM • 4KB TMEM • MADE FOR RETRO 3D
+    <div class="text-[10px] tracking-wider flex items-center gap-2">
+      <span class="opacity-70">N64 STUDIO</span>
+      <span class="opacity-40">•</span>
+      <span>
+        Built by
+        <a
+          href="https://github.com/Snorkel-Boy"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-[#08478C] underline underline-offset-2 hover:bg-[#FFC800] hover:text-[#1E1E24] px-1 rounded transition-colors"
+        >Lucas Mathai</a>
+      </span>
     </div>
   </footer>
 
@@ -1409,12 +1379,27 @@
     // =========================================================================
     // 9. LOADING & EXPORTING
     // =========================================================================
+    function getDefaultExportName(modelName) {
+      const cleaned = modelName
+        .replace(/\s*\(Demo\)\s*$/i, '')
+        .replace(/\.(glb|gltf|obj)$/i, '')
+        .trim()
+        .toLowerCase()
+        .replace(/[\s/\\:*?"<>|]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+      return `${cleaned || 'n64_model'}_n64`;
+    }
+
     function setNewOriginalModel(rawObject, name) {
       if (originalModel) {
         activeGroup.remove(originalModel);
         disposeObject(originalModel);
       }
       state.modelName = name;
+      const nameInput = document.getElementById('inputExportName');
+      if (nameInput) {
+        nameInput.value = getDefaultExportName(name);
+      }
       originalModel = normalizeModel(rawObject);
       state.compareOriginal = false;
       syncAllUI();
@@ -1475,7 +1460,14 @@
     }
 
     function getBaseName() {
-      return state.modelName.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_') + '_N64';
+      const nameInput = document.getElementById('inputExportName');
+      const raw = nameInput ? nameInput.value : '';
+      const sanitized = raw
+        .trim()
+        .replace(/\.(glb|fbx|obj|png)$/i, '')
+        .replace(/[/\\:*?"<>|]+/g, '_')
+        .trim();
+      return sanitized || 'n64_model';
     }
 
     function exportGLB() {
@@ -1497,6 +1489,267 @@
       const objText = new OBJExporter().parse(n64Model);
       triggerDownload(new Blob([objText], { type: 'text/plain' }), `${getBaseName()}.obj`);
       showToast('Exported N64 .OBJ!');
+    }
+
+    function exportFBX() {
+      if (!n64Model) return;
+
+      n64Model.updateMatrixWorld(true);
+      const meshes = [];
+      n64Model.traverse((obj) => {
+        if (obj.isMesh && obj.geometry && obj.geometry.attributes.position) {
+          meshes.push(obj);
+        }
+      });
+
+      if (meshes.length === 0) {
+        showToast('No mesh geometry to export.');
+        return;
+      }
+
+      const now = new Date();
+      const timestamp = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')} ${String(now.getUTCHours()).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')}:${String(now.getUTCSeconds()).padStart(2, '0')}:000`;
+
+      const geometryBlocks = [];
+      const modelBlocks = [];
+      const connectionBlocks = [];
+
+      const vPos = new THREE.Vector3();
+      const vNorm = new THREE.Vector3();
+      const normalMatrix = new THREE.Matrix3();
+
+      meshes.forEach((mesh, mIdx) => {
+        const geo = mesh.geometry;
+        const posAttr = geo.attributes.position;
+        const normAttr = geo.attributes.normal;
+        const uvAttr = geo.attributes.uv;
+        const colorAttr = geo.attributes.color;
+        const indexAttr = geo.index;
+
+        normalMatrix.getNormalMatrix(mesh.matrixWorld);
+
+        const vertCount = posAttr.count;
+        const vertices = [];
+        for (let i = 0; i < vertCount; i++) {
+          vPos.fromBufferAttribute(posAttr, i).applyMatrix4(mesh.matrixWorld);
+          vertices.push(vPos.x.toFixed(6), vPos.y.toFixed(6), vPos.z.toFixed(6));
+        }
+
+        const triCount = Math.floor((indexAttr ? indexAttr.count : vertCount) / 3);
+        const polyIndices = [];
+        const rawNormals = [];
+        const rawUVs = [];
+        const uvIndices = [];
+        const rawColors = [];
+
+        for (let t = 0; t < triCount; t++) {
+          const i0 = indexAttr ? indexAttr.getX(t * 3) : t * 3;
+          const i1 = indexAttr ? indexAttr.getX(t * 3 + 1) : t * 3 + 1;
+          const i2 = indexAttr ? indexAttr.getX(t * 3 + 2) : t * 3 + 2;
+
+          // FBX uses bitwise-inverted negative index (~idx) to mark the end of each polygon
+          polyIndices.push(i0, i1, ~i2);
+
+          if (normAttr) {
+            [i0, i1, i2].forEach((vi) => {
+              vNorm.fromBufferAttribute(normAttr, vi).applyMatrix3(normalMatrix).normalize();
+              rawNormals.push(vNorm.x.toFixed(6), vNorm.y.toFixed(6), vNorm.z.toFixed(6));
+            });
+          }
+
+          if (uvAttr) {
+            [i0, i1, i2].forEach((vi) => {
+              uvIndices.push(vi);
+            });
+          }
+
+          if (colorAttr) {
+            [i0, i1, i2].forEach((vi) => {
+              rawColors.push(
+                colorAttr.getX(vi).toFixed(6),
+                colorAttr.getY(vi).toFixed(6),
+                colorAttr.getZ(vi).toFixed(6),
+                '1.000000'
+              );
+            });
+          }
+        }
+
+        if (uvAttr) {
+          for (let i = 0; i < uvAttr.count; i++) {
+            rawUVs.push(uvAttr.getX(i).toFixed(6), uvAttr.getY(i).toFixed(6));
+          }
+        }
+
+        const geoId = 100000 + mIdx * 10;
+        const modelId = 200000 + mIdx * 10;
+        const safeMeshName = (mesh.name || `${getBaseName()}_${mIdx}`).replace(/[^a-zA-Z0-9_-]/g, '_');
+
+        const normalLayer = normAttr ? `
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			Normals: *${rawNormals.length} {
+				a: ${rawNormals.join(',')}
+			}
+		}` : '';
+
+        const uvLayer = uvAttr ? `
+		LayerElementUV: 0 {
+			Version: 101
+			Name: "UVMap"
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "IndexToDirect"
+			UV: *${rawUVs.length} {
+				a: ${rawUVs.join(',')}
+			}
+			UVIndex: *${uvIndices.length} {
+				a: ${uvIndices.join(',')}
+			}
+		}` : '';
+
+        const colorLayer = colorAttr ? `
+		LayerElementColor: 0 {
+			Version: 101
+			Name: "Col"
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			Colors: *${rawColors.length} {
+				a: ${rawColors.join(',')}
+			}
+		}` : '';
+
+        const layerRefs = [];
+        if (normAttr) {
+          layerRefs.push(`
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}`);
+        }
+        if (uvAttr) {
+          layerRefs.push(`
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}`);
+        }
+        if (colorAttr) {
+          layerRefs.push(`
+			LayerElement:  {
+				Type: "LayerElementColor"
+				TypedIndex: 0
+			}`);
+        }
+
+        geometryBlocks.push(`
+	Geometry: ${geoId}, "Geometry::${safeMeshName}_geo", "Mesh" {
+		Vertices: *${vertices.length} {
+			a: ${vertices.join(',')}
+		}
+		PolygonVertexIndex: *${polyIndices.length} {
+			a: ${polyIndices.join(',')}
+		}
+		GeometryVersion: 124${normalLayer}${uvLayer}${colorLayer}
+		Layer: 0 {
+			Version: 100${layerRefs.join('')}
+		}
+	}`);
+
+        modelBlocks.push(`
+	Model: ${modelId}, "Model::${safeMeshName}", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: T
+		Culling: "CullingOff"
+	}`);
+
+        connectionBlocks.push(`\tC: "OO",${modelId},0`);
+        connectionBlocks.push(`\tC: "OO",${geoId},${modelId}`);
+      });
+
+      const fbxContent = `; FBX 7.4.0 project file
+; Generated by N64 Studio '96
+; ----------------------------------------------------
+
+FBXHeaderExtension:  {
+	FBXHeaderVersion: 1003
+	FBXVersion: 7400
+	CreationTimeStamp:  {
+		Version: 1000
+		Year: ${now.getUTCFullYear()}
+		Month: ${now.getUTCMonth() + 1}
+		Day: ${now.getUTCDate()}
+		Hour: ${now.getUTCHours()}
+		Minute: ${now.getUTCMinutes()}
+		Second: ${now.getUTCSeconds()}
+		Millisecond: 0
+	}
+	Creator: "N64 Studio '96"
+}
+
+GlobalSettings:  {
+	Version: 1000
+	Properties70:  {
+		P: "UpAxis", "int", "Integer", "",1
+		P: "UpAxisSign", "int", "Integer", "",1
+		P: "FrontAxis", "int", "Integer", "",2
+		P: "FrontAxisSign", "int", "Integer", "",1
+		P: "CoordAxis", "int", "Integer", "",0
+		P: "CoordAxisSign", "int", "Integer", "",1
+		P: "OriginalUpAxis", "int", "Integer", "",1
+		P: "OriginalUpAxisSign", "int", "Integer", "",1
+		P: "UnitScaleFactor", "double", "Number", "",1
+		P: "OriginalUnitScaleFactor", "double", "Number", "",1
+		P: "TimeSpanStart", "KTime", "Time", "",0
+		P: "TimeSpanStop", "KTime", "Time", "",46186158000
+		P: "CustomFrameRate", "double", "Number", "",24
+	}
+}
+
+Documents:  {
+	Count: 1
+	Document: 1000, "", "Scene" {
+		Properties70:  {
+			P: "SourceObject", "object", "", ""
+			P: "ActiveAnimStackName", "KString", "", "", ""
+		}
+		RootNode: 0
+	}
+}
+
+References:  {
+}
+
+Definitions:  {
+	Version: 100
+	Count: ${meshes.length * 2 + 1}
+	ObjectType: "GlobalSettings" {
+		Count: 1
+	}
+	ObjectType: "Geometry" {
+		Count: ${meshes.length}
+	}
+	ObjectType: "Model" {
+		Count: ${meshes.length}
+	}
+}
+
+Objects:  {${geometryBlocks.join('')}${modelBlocks.join('')}
+}
+
+Connections:  {
+${connectionBlocks.join('\n')}
+}
+`;
+
+      triggerDownload(new Blob([fbxContent], { type: 'text/plain;charset=utf-8' }), `${getBaseName()}.fbx`);
+      showToast('Exported N64 .FBX!');
     }
 
     function exportPNG() {
@@ -1694,11 +1947,13 @@
       // Exports
       document.getElementById('btnExportGLB').addEventListener('click', exportGLB);
       document.getElementById('btnExportOBJ').addEventListener('click', exportOBJ);
+      document.getElementById('btnExportFBX').addEventListener('click', exportFBX);
       document.getElementById('btnExportPNG').addEventListener('click', exportPNG);
 
       // Keyboard Shortcuts
       window.addEventListener('keydown', (e) => {
-        if (e.target.tagName === 'INPUT') return;
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
         if (e.code === 'Space') {
           e.preventDefault();
           state.turntable = !state.turntable;
